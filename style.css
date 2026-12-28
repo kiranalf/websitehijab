@@ -60,7 +60,13 @@ main { max-width: 1140px; margin: 0 auto; padding: 0 1.25rem; }
 
 .order { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3rem; align-items: start; }
 .preview { position: sticky; top: 100px; text-align: center; }
-.preview svg, .preview img { width: 100%; max-width: 360px; height: auto; border-radius: 10px; box-shadow: 0 20px 40px rgba(59, 47, 42, .15); }
+#previewArt svg, #previewArt img { width: 100%; max-width: 360px; height: auto; border-radius: 10px; box-shadow: 0 20px 40px rgba(59, 47, 42, .15); }
+.preview-art { position: relative; max-width: 360px; margin: 0 auto; }
+#previewUbah { position: absolute; right: -14px; bottom: -14px; width: 38%; padding: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 24px rgba(59, 47, 42, .18); }
+#previewUbah svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+#previewUbah figcaption { font-size: .7rem; color: var(--muted); margin-top: .25rem; }
+fieldset legend { display: block; }
+legend b { font-weight: 500; color: var(--accent); }
 .preview-text { margin-top: 1rem; font: italic 500 1.25rem var(--serif); }
 .note { font-size: .8rem; color: var(--muted); }
 

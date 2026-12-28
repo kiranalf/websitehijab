@@ -84,17 +84,25 @@ $("bahan").innerHTML = Object.entries(BAHAN)
   .map(([nama, harga]) => `<option value="${nama}">${nama} · ${rupiah(harga)}</option>`)
   .join("");
 
-$("swatches").innerHTML = Object.entries(WARNA)
-  .map(([nama, hex], i) => `
-    <label class="swatch" title="${nama}">
-      <input type="radio" name="warna" value="${nama}" ${i === 0 ? "checked" : ""}>
-      <span style="background:${hex}"></span>
-      <span class="sr-only">${nama}</span>
-    </label>`)
-  .join("");
+const swatch = (value, nama, background, attr = "") => `
+  <label class="swatch" title="${nama}" ${attr}>
+    <input type="radio" name="warna" value="${value}">
+    <span style="background:${background}"></span>
+    <span class="sr-only">${nama}</span>
+  </label>`;
 
+$("swatches").innerHTML =
+  swatch("", "Sesuai desain", "conic-gradient(#c9938f, #e8dcc8, #9caf94, #b4a3c4, #c9938f)", "data-sesuai") +
+  Object.entries(WARNA).map(([nama, hex]) => swatch(nama, nama, hex)).join("");
+
+// Ganti desain acuan = warna dan motif kembali ke bawaan
 function pilihDesain(index) {
   $("desain").value = index;
+  const adaAcuan = Boolean(desainDipilih());
+  document.querySelectorAll("[data-sesuai]").forEach((el) => (el.hidden = el.disabled = !adaAcuan));
+  // form.warna.value = "" tidak mencentang apa pun, jadi centang langsung
+  form.querySelector(`[name="warna"][value="${adaAcuan ? "" : Object.keys(WARNA)[0]}"]`).checked = true;
+  $("motif").value = adaAcuan ? "" : "polos";
   update();
 }
 
@@ -108,12 +116,20 @@ function update() {
   const warna = form.warna.value;
   const motif = $("motif").value;
   const inisial = $("inisial").value.trim().toUpperCase();
-  // Desain dari galeri sudah punya warna dan motif sendiri
-  $("custom").hidden = $("custom").disabled = Boolean(d);
-  $("previewArt").innerHTML = d ? gambar(d) : art({ warna, motif, inisial });
-  $("previewText").textContent = [d ? d.nama : `${warna} · motif ${motif}`, $("bahan").value, d && inisial && `inisial ${inisial}`]
-    .filter(Boolean)
-    .join(" · ");
+  const diubah = Boolean(d && (warna || motif));
+  const ilustrasi = () => art({ warna: warna || Object.keys(WARNA)[0], motif: motif || "polos", inisial });
+
+  $("warnaNama").textContent = warna || "Sesuai desain";
+  $("previewArt").innerHTML = d ? gambar(d) : ilustrasi();
+  $("previewUbah").hidden = !diubah;
+  $("previewUbahArt").innerHTML = diubah ? ilustrasi() : "";
+  $("previewText").textContent = [
+    d?.nama,
+    warna,
+    motif && `motif ${motif}`,
+    $("bahan").value,
+    d && inisial && `inisial ${inisial}`,
+  ].filter(Boolean).join(" · ");
   $("total").textContent = rupiah(total());
 }
 
@@ -132,7 +148,8 @@ form.addEventListener("submit", (e) => {
     `Desain acuan: ${acuan}`,
     `Bahan: ${f.get("bahan")}`,
     `Ukuran: ${f.get("ukuran")}`,
-    ...(desainDipilih() ? [] : [`Warna: ${f.get("warna")}`, `Motif: ${f.get("motif")}`]),
+    `Warna dasar: ${f.get("warna") || "Sesuai desain"}`,
+    `Motif: ${f.get("motif") || "Sesuai desain"}`,
     `Inisial: ${f.get("inisial").trim().toUpperCase() || "-"}`,
     `Catatan: ${f.get("catatan").trim() || "-"}`,
     `Jumlah: ${jumlah()}`,
@@ -167,4 +184,4 @@ $("heroArt").innerHTML = ["Taman Liar", "Pampas Hangat"]
   .join("");
 
 renderGrid();
-update();
+pilihDesain("");

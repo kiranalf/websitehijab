@@ -54,7 +54,13 @@
     <section id="pesan" class="section order">
       <div class="preview">
         <p class="eyebrow">Pratinjau</p>
-        <div id="previewArt"></div>
+        <div class="preview-art">
+          <div id="previewArt"></div>
+          <figure id="previewUbah" hidden>
+            <div id="previewUbahArt"></div>
+            <figcaption>Ilustrasi ubahanmu</figcaption>
+          </figure>
+        </div>
         <p id="previewText" class="preview-text"></p>
         <p class="note">Warna di layar bisa sedikit berbeda dengan kain asli.</p>
       </div>
@@ -80,10 +86,11 @@
         </div>
 
         <fieldset id="custom">
-          <legend>Warna dasar</legend>
+          <legend>Warna dasar: <b id="warnaNama"></b></legend>
           <div class="swatches" id="swatches"></div>
           <label>Motif
             <select name="motif" id="motif">
+              <option value="" data-sesuai>Sesuai desain</option>
               <option value="polos">Polos</option>
               <option value="bunga">Bunga</option>
               <option value="titik">Titik</option>
