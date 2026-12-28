@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sehelai · Kerudung Custom</title>
+  <meta name="description" content="Kerudung custom sesuai warna, motif, dan inisialmu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a href="#beranda" class="logo">Sehelai</a>
+    <nav>
+      <a href="#galeri">Galeri</a>
+      <a href="#cara">Cara Pesan</a>
+      <a href="#pesan" class="nav-cta">Pesan</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="beranda" class="hero">
+      <div>
+        <p class="eyebrow">Kerudung custom</p>
+        <h1>Sehelai cerita,<br><em>dibuat untukmu.</em></h1>
+        <p class="lead">Pilih bahan, warna, dan motif. Tambahkan inisial atau ceritamu, kami wujudkan jadi kerudung yang hanya kamu punya.</p>
+        <div class="actions">
+          <a href="#pesan" class="btn">Mulai desain</a>
+          <a href="#galeri" class="btn btn-ghost">Lihat karya</a>
+        </div>
+      </div>
+      <div class="hero-art" id="heroArt"></div>
+    </section>
+
+    <section id="galeri" class="section">
+      <p class="eyebrow">Galeri</p>
+      <h2>Desain yang sudah kami buat</h2>
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="cara" class="section">
+      <p class="eyebrow">Cara pesan</p>
+      <h2>Tiga langkah saja</h2>
+      <ol class="steps">
+        <li><h3>Isi form</h3><p>Pilih desain dari galeri atau rancang sendiri.</p></li>
+        <li><h3>Konfirmasi</h3><p>Kami balas lewat WhatsApp dengan mockup dan total harga.</p></li>
+        <li><h3>Produksi &amp; kirim</h3><p>Setelah disetujui, kerudungmu dibuat lalu dikirim.</p></li>
+      </ol>
+    </section>
+
+    <section id="pesan" class="section order">
+      <div class="preview">
+        <p class="eyebrow">Pratinjau</p>
+        <div id="previewArt"></div>
+        <p id="previewText" class="preview-text"></p>
+        <p class="note">Warna di layar bisa sedikit berbeda dengan kain asli.</p>
+      </div>
+
+      <form id="form">
+        <h2>Form pemesanan</h2>
+
+        <label>Desain acuan
+          <select name="desain" id="desain"></select>
+        </label>
+
+        <div class="row">
+          <label>Bahan
+            <select name="bahan" id="bahan"></select>
+          </label>
+          <label>Ukuran
+            <select name="ukuran">
+              <option>Segi empat 110 × 110 cm</option>
+              <option>Segi empat 120 × 120 cm</option>
+              <option>Pashmina 75 × 180 cm</option>
+            </select>
+          </label>
+        </div>
+
+        <fieldset id="custom">
+          <legend>Warna dasar</legend>
+          <div class="swatches" id="swatches"></div>
+          <label>Motif
+            <select name="motif" id="motif">
+              <option value="polos">Polos</option>
+              <option value="bunga">Bunga</option>
+              <option value="titik">Titik</option>
+              <option value="garis">Garis</option>
+              <option value="ombak">Ombak</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <label>Inisial (opsional)
+          <input name="inisial" id="inisial" maxlength="3" placeholder="mis. KA">
+        </label>
+
+        <label>Catatan desain
+          <textarea name="catatan" rows="3" placeholder="Ceritakan detail yang kamu mau"></textarea>
+        </label>
+
+        <div class="row">
+          <label>Nama
+            <input name="nama" required autocomplete="name">
+          </label>
+          <label>Jumlah
+            <input name="jumlah" id="jumlah" type="number" min="1" value="1" required>
+          </label>
+        </div>
+
+        <label>Alamat kirim
+          <textarea name="alamat" rows="2" required autocomplete="street-address"></textarea>
+        </label>
+
+        <p class="total">Perkiraan harga <strong id="total"></strong></p>
+        <p class="note">Belum termasuk ongkos kirim.</p>
+        <button class="btn" type="submit">Kirim pesanan via WhatsApp</button>
+
+        <div id="result" class="result" hidden>
+          <p id="resultInfo"></p>
+          <textarea id="resultText" rows="10" readonly></textarea>
+          <button type="button" class="btn btn-ghost" id="copy">Salin pesan</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <span class="logo">Sehelai</span>
+    <p>Kerudung custom, dibuat dengan hati.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
